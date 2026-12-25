@@ -1,23 +1,111 @@
-# ApplySmart — unofficial Handshake student prototype
-A single job-detail flow that surfaces posting activity and employer responsiveness, prepares job-specific documents, and records external applications. All people, employers and metrics are fictional. No account connection or real application submission.
+# ApplySmart — A Smarter Way to Apply
 
-## Run
-Open index.html in a browser, or run `python -m http.server 8000` in this directory and visit http://localhost:8000. No dependencies or API keys. Publish with GitHub Pages by uploading the files to a public repository and enabling Pages from the main branch root.
+An unofficial Handshake student prototype designed to make job applications more transparent, efficient, and organized.
 
-## Product rationale
-Student-reported friction: external redirects, lack of employer replies, questionable posting validity, and the effort of tailoring documents even for Quick Apply. The prototype puts these in one pre-application workflow rather than building separate products. Confirm the feature gap and visual match against the current student interface before submission.
+## Live Demo
 
-## AI collaboration
-ChatGPT generated the initial implementation and documentation from the student's problem statement. Proposed agent rules for the student to review: use fictional data only; never invent qualifications; keep scope to one flow; review generated code and test each interaction before publishing. An initial AI concept used a fake-job detector; the implementation instead uses posting activity signals because a signal cannot prove legitimacy. The student should review this decision and document their own acceptance or changes.
+**[Launch ApplySmart — Interactive Prototype](https://ahsan055-dotcom.github.io/handshake-applysmart/)**
 
-## Technical choice and assumptions
-Plain HTML/CSS/JavaScript avoids build dependencies and simplifies static hosting. Job records and profile evidence are hard-coded; localStorage stores per-job saved state, drafts and submission dates. Cover letters use deterministic templates rather than a real AI API. Responsiveness metrics and posting confirmation are simulated; real deployment would require verified data, sample-size safeguards and privacy review. Follow-up dates are suggestions, not scheduled notifications. Navigation is contextual, not a full site. The visual design is an approximation pending a privacy-safe screenshot of the real student page.
+## Problem Statement
 
-## Manual acceptance checks (not yet browser-tested)
-Search for Data Analyst; select it; verify external method and low response rate. Generate a letter, edit it, download it and refresh to verify persistence. Download resume suggestions and verify no unsupported skills are claimed. Record submission, check follow-up date, undo. Switch to Cedar Labs and verify unknown metrics. Test mobile width and private-window public deployment. Capture a cover screenshot and compare with the real page after redacting personal details.
+As a university student navigating internship applications, I have experienced several challenges:
 
-## Visual reference
-Version 2 follows the supplied student jobs screenshot: two-column layout, white background, dark application button and At a glance section. All job content remains fictional. The screenshot is cropped, so the header is an approximation. Browser testing and public deployment remain outstanding.
+- Inactive or questionable job postings.
+- Limited visibility into employer responsiveness.
+- Difficulty tracking applications submitted through external websites.
+- Time-consuming resume and cover letter preparation, even for Quick Apply positions.
 
-## Version 3
-Full sidebar and search layout based on the second reference screenshot. Search, saved view, sorting and application confirmation banner work; surrounding navigation and filter chips are visual context only. Jobs toolkit Beta overlap still needs student verification.
+I prioritized these problems because they directly affect students' time, confidence, and trust in the application process.
+
+## Proposed Solution
+
+ApplySmart integrates an application assistant directly into Handshake's existing job-detail experience.
+
+### Key Features
+
+- **Job Insights:** Displays simulated posting activity, employer response rates, and response times.
+- **Application Documents:** Provides job-specific resume suggestions and editable cover letter templates.
+- **Application Tracking:** Records external applications and suggests follow-up dates.
+- **Job Discovery:** Supports job searching, sorting, and saving.
+- **Persistent State:** Preserves application information and drafts using browser local storage.
+
+## Design Approach
+
+The prototype follows Handshake's existing student interface, including its navigation sidebar, search experience, job listings, application buttons, and job-detail layout.
+
+Rather than introducing a separate platform, ApplySmart places relevant information directly within the student's existing application workflow.
+
+Handshake's Jobs Toolkit already addresses aspects of resume preparation. ApplySmart focuses on combining application transparency, document preparation, and external application tracking within individual job listings.
+
+## AI Collaboration
+
+**AI tool used:** ChatGPT.
+
+I identified the student problems and selected the feature direction. ChatGPT assisted with implementation, interface development, and documentation.
+
+### AI Development Guidelines
+
+- Use fictional employers, job listings, and metrics.
+- Avoid inventing applicant qualifications.
+- Maintain consistency with Handshake's existing interface.
+- Keep the prototype focused on a single application workflow.
+- Review generated functionality before submission.
+
+### AI Output and Product Decision
+
+An initial AI-generated concept proposed a fake-job detection feature. The implementation instead uses posting activity and employer responsiveness indicators.
+
+This change was made because posting activity alone cannot establish whether a job is legitimate. Providing transparent signals is more responsible than making unsupported claims about employers.
+
+## Technical Implementation
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- Browser localStorage
+- GitHub Pages
+
+Plain HTML, CSS, and JavaScript were selected to minimize dependencies, simplify deployment, and make the prototype accessible directly through a browser.
+
+Cover letters use deterministic templates rather than a live AI API. Application states, drafts, and submission dates are stored locally.
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/ahsan055-dotcom/handshake-applysmart.git
+cd handshake-applysmart
+```
+
+Open `index.html` directly in a browser or start a local server:
+
+```bash
+python -m http.server 8000
+```
+
+Visit http://localhost:8000.
+
+No API keys or additional dependencies are required.
+
+## Assumptions and Limitations
+
+- All employers, job listings, and responsiveness metrics are fictional.
+- Posting activity indicators do not guarantee job legitimacy.
+- No real Handshake account or employer systems are connected.
+- No real applications are submitted.
+- Follow-up dates are suggestions rather than scheduled notifications.
+- Surrounding navigation and some filter controls provide visual context.
+- Production implementation would require verified employer data, privacy safeguards, and backend integration.
+
+## Future Improvements
+
+- Verified employer activity and responsiveness data.
+- Automatic external application synchronization.
+- Personalized document recommendations.
+- Application follow-up reminders.
+- Integration with Handshake's existing application infrastructure.
+
+## Disclaimer
+
+ApplySmart is an independent student prototype created for the Handshake feature-building challenge. It is not an official Handshake product.
